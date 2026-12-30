@@ -3,85 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>实验室预约管理系统 — 宽柔中学</title>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <title>实验室预约已搬到新系统 — 宽柔中学</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f6f7f3;color:#22313b;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.7}
+    main{width:100%;max-width:440px;background:#fff;border:1px solid #dde3df;border-radius:16px;padding:28px 24px}
+    h1{margin:0 0 8px;font-size:22px;line-height:1.4;color:#143d57}
+    p{margin:0 0 20px}
+    a{display:block;text-align:center;text-decoration:none;padding:13px;border-radius:10px;font-weight:700;margin-top:10px}
+    .go{background:#1c4e6b;color:#fff}
+    .view{border:1px solid #dde3df;color:#143d57}
+    a:focus-visible{outline:3px solid #c9822b;outline-offset:2px}
+    small{display:block;margin-top:20px;color:#5f6f78;font-size:13.5px}
+  </style>
 </head>
 <body>
-
-  <!-- 顶部栏 -->
-  <header class="header">
-    <div class="header-inner">
-      <div class="header-title">
-        <a href="#dashboard">🔬 实验室预约系统</a>
-      </div>
-      <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
-      <div id="userInfo"></div>
-    </div>
-  </header>
-
-  <!-- 导航栏 -->
-  <nav class="nav-bar" id="navBar">
-    <div class="nav-inner" id="mainNav"></div>
-  </nav>
-
-  <!-- 主内容区 -->
-  <main class="main-content">
-
-    <!-- 仪表板（公开首页） -->
-    <section class="page-section" id="page-dashboard"></section>
-
-    <!-- 登入页 -->
-    <section class="page-section" id="page-login" style="display:none"></section>
-
-    <!-- 时间表页 -->
-    <section class="page-section" id="page-timetable" style="display:none"></section>
-
-    <!-- 预约申请页（老师） -->
-    <section class="page-section" id="page-booking" style="display:none"></section>
-
-    <!-- 我的申请页（老师） -->
-    <section class="page-section" id="page-my-bookings" style="display:none"></section>
-
-    <!-- 审批管理页（管理员） -->
-    <section class="page-section" id="page-admin-approval" style="display:none"></section>
-
-    <!-- 预约管理页（管理员） -->
-    <section class="page-section" id="page-admin-bookings" style="display:none"></section>
-
-    <!-- 特殊占用管理页（管理员） -->
-    <section class="page-section" id="page-admin-blocked" style="display:none"></section>
-
-    <!-- 统计页（管理员） -->
-    <section class="page-section" id="page-admin-stats" style="display:none"></section>
-
+  <main>
+    <h1>实验室预约已搬到新系统</h1>
+    <p>这里不能再预约了。请到科学科教师工作台预约，以前的预约记录也已经搬过去。</p>
+    <a class="go" href="https://science-dept-workbench.vercel.app/lab">登入新系统预约</a>
+    <a class="view" href="https://science-dept-workbench.vercel.app/lab-view">只看时间表（不用登入）</a>
+    <small>用学校邮箱登入。不知道密码或登入不了，请联系科学科主任。</small>
   </main>
-
-  <!-- Toast 容器 -->
-  <div id="toastContainer"></div>
-
-  <!-- JavaScript -->
-  <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/timetable.js"></script>
-  <script src="js/booking.js"></script>
-  <script src="js/admin.js"></script>
-  <script src="js/app.js"></script>
-
-  <script>
-    // 手机端汉堡菜单切换
-    document.getElementById('menuToggle').addEventListener('click', () => {
-      document.getElementById('navBar').classList.toggle('open');
-    });
-
-    // 点击导航链接后自动关闭菜单
-    document.addEventListener('click', (e) => {
-      if (e.target.classList.contains('nav-link')) {
-        document.getElementById('navBar').classList.remove('open');
-      }
-    });
-  </script>
-
 </body>
 </html>
